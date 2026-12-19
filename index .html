@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VloerJAV PRO Studio</title>
+  <style>
+    :root {
+      --bg: #061019;
+      --bg-grad: linear-gradient(160deg, #061019 0%, #0A1D2B 55%, #071420 100%);
+      --card: rgba(13, 30, 45, 0.92);
+      --card-inner: #081724;
+      --border: rgba(45, 212, 191, 0.24);
+      --border-strong: rgba(45, 212, 191, 0.5);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --sub: #CBD5E1;
+      --accent: #0D9488;
+      --accent2: #EAB308;
+      --accent-soft: rgba(13, 148, 136, 0.18);
+      --accent-text: #5EEAD4;
+      --gold-text: #FDE047;
+      --btn-grad: linear-gradient(135deg, #0D9488 0%, #0284C7 100%);
+      --logo-grad: linear-gradient(135deg, #14B8A6 0%, #EAB308 100%);
+      --kpi1: #38BDF8;
+      --kpi2: #34D399;
+      --kpi3: #FBBF24;
+      --kpi4: #A78BFA;
+    }
+
+    body.theme-cyan {
+      --bg: #070B19;
+      --bg-grad: linear-gradient(160deg, #070B19 0%, #0F1C3F 55%, #091128 100%);
+      --card: rgba(15, 23, 42, 0.92);
+      --card-inner: #090F22;
+      --border: rgba(56, 189, 248, 0.25);
+      --border-strong: rgba(56, 189, 248, 0.55);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --sub: #CBD5E1;
+      --accent: #0284C7;
+      --accent2: #6366F1;
+      --accent-soft: rgba(2, 132, 199, 0.18);
+      --accent-text: #7DD3FC;
+      --gold-text: #A5B4FC;
+      --btn-grad: linear-gradient(135deg, #0284C7 0%, #4F46E5 100%);
+      --logo-grad: linear-gradient(135deg, #38BDF8 0%, #6366F1 100%);
+      --kpi1: #38BDF8;
+      --kpi2: #22D3EE;
+      --kpi3: #818CF8;
+      --kpi4: #34D399;
+    }
+
+    body.theme-light {
+      --bg: #EEF4F8;
+      --bg-grad: linear-gradient(160deg, #F8FAFC 0%, #E2E8F0 100%);
+      --card: #FFFFFF;
+      --card-inner: #F1F5F9;
+      --border: #CBD5E1;
+      --border-strong: #0D9488;
+      --text: #0F172A;
+      --muted: #64748B;
+      --sub: #334155;
+      --accent: #0F766E;
+      --accent2: #D97706;
+      --accent-soft: rgba(15, 118, 110, 0.10);
+      --accent-text: #0F766E;
+      --gold-text: #B45309;
+      --btn-grad: linear-gradient(135deg, #0F766E 0%, #0369A1 100%);
+      --logo-grad: linear-gradient(135deg, #0F766E 0%, #D97706 100%);
+      --kpi1: #0284C7;
+      --kpi2: #059669;
+      --kpi3: #D97706;
+      --kpi4: #7C3AED;
+    }
+
+    body.theme-amber {
+      --bg: #0C0E14;
+      --bg-grad: linear-gradient(160deg, #0C0E14 0%, #1C1917 60%, #11131A 100%);
+      --card: rgba(24, 24, 32, 0.94);
+      --card-inner: #101218;
+      --border: rgba(249, 115, 22, 0.28);
+      --border-strong: rgba(249, 115, 22, 0.58);
+      --text: #FAFAF9;
+      --muted: #A8A29E;
+      --sub: #D6D3D1;
+      --accent: #EA580C;
+      --accent2: #F59E0B;
+      --accent-soft: rgba(234, 88, 12, 0.18);
+      --accent-text: #FDBA74;
+      --gold-text: #FCD34D;
+      --btn-grad: linear-gradient(135deg, #EA580C 0%, #D97706 100%);
+      --logo-grad: linear-gradient(135deg, #F97316 0%, #FACC15 100%);
+      --kpi1: #FB923C;
+      --kpi2: #34D399;
+      --kpi3: #FACC15;
+      --kpi4: #60A5FA;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px 12px 56px;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      font-family: Tahoma, Arial, sans-serif;
+    }
+    .app {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.3px;
+      color: var(--text);
+    }
+    .pro-badge {
+      display: inline-block;
+      background: var(--btn-grad);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: bold;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+    .exec-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-text);
+      font-size: 10px;
+      font-weight: bold;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+    .sub {
+      margin: 7px 0 0;
+      font-size: 12px;
+      color: var(--sub);
+      line-height: 1.55;
+    }
+    .logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--logo-grad);
+      color: #FFFFFF;
+      font-weight: bold;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+    .theme-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+    }
+    .theme-lbl {
+      font-size: 11.5px;
+      font-weight: bold;
+      color: var(--muted);
+    }
+    .swatches {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+    .swatch.active {
+      border-color: #FFFFFF;
+      box-shadow: 0 0 0 2px var(--accent);
+      transform: scale(1.08);
+    }
+    .sw-teal { background: linear-gradient(135deg, #14B8A6, #EAB308); }
+    .sw-cyan { background: linear-gradient(135deg, #0284C7, #6366F1); }
+    .sw-light { background: linear-gradient(135deg, #F8FAFC, #0F766E); }
+    .sw-amber { background: linear-gradient(135deg, #EA580C, #FACC15); }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .lang-wrap {
+      flex: 1.3;
+      position: relative;
+    }
+    .lang-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-inner);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: bold;
+      text-align: right;
+      cursor: pointer;
+    }
+    .lang-menu {
+      display: none;
+      margin-top: 6px;
+      background: var(--card-inner);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 6px;
+    }
+    .lang-opt {
+      display: block;
+      width: 100%;
+      padding: 9px 10px;
+      margin-bottom: 4px;
+      border-radius: 8px;
+      border: none;
+      background: var(--card);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: bold;
+      text-align: right;
+      cursor: pointer;
+    }
+    .lang-opt:last-child { margin-bottom: 0; }
+    .pres-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 12.5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .pres-btn.active {
+      background: var(--btn-grad);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+    }
+    .sec-title {
+      font-size: 13.5px;
+      font-weight: bold;
+      color: var(--accent-text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent2);
+      display: inline-block;
+    }
+    .row2 {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .col { flex: 1; }
+    label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--sub);
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-inner);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: bold;
+      text-align: center;
+      padding: 0 8px;
+    }
+    input[type="text"] { text-align: right; font-size: 13px; }
+    .seg-btn {
+      flex: 1;
+      padding: 10px 6px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card-inner);
+      color: var(--sub);
+      font-size: 11.5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--btn-grad);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      direction: ltr;
+    }
+    .s-btn {
+      width: 40px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .run-btn {
+      width: 100%;
+      padding: 13px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 14px;
+      background: var(--btn-grad);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+    .clear-btn {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-inner);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .status {
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-size: 12.5px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
+    .status.ok { background: rgba(6, 78, 59, 0.9); border: 1px solid #10B981; color: #A7F3D0; }
+    .status.mid { background: rgba(120, 53, 15, 0.9); border: 1px solid #F59E0B; color: #FDE68A; }
+    .status.warn { background: rgba(127, 29, 29, 0.9); border: 1px solid #EF4444; color: #FECACA; }
+
+    .kpi-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .kpi {
+      width: 48%;
+      flex-grow: 1;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 11px 10px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-bar {
+      height: 3px;
+      width: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+    .kb1 { background: var(--kpi1); }
+    .kb2 { background: var(--kpi2); }
+    .kb3 { background: var(--kpi3); }
+    .kb4 { background: var(--kpi4); }
+    .kpi-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: bold;
+    }
+    .kpi-v {
+      font-size: 19px;
+      font-weight: bold;
+      direction: ltr;
+      margin-top: 4px;
+    }
+    .kv1 { color: var(--kpi1); }
+    .kv2 { color: var(--kpi2); }
+    .kv3 { color: var(--kpi3); }
+    .kv4 { color: var(--kpi4); }
+
+    .mat-box {
+      margin-top: 10px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--text);
+    }
+    .cmp-box {
+      margin-top: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--accent-text);
+      direction: ltr;
+      text-align: center;
+    }
+    .loop-card {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      direction: ltr;
+    }
+    .loop-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .bar-bg {
+      width: 100%;
+      height: 9px;
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+    .bar-ok { background: linear-gradient(90deg, #10B981, #34D399); }
+    .bar-mid { background: linear-gradient(90deg, #D97706, #FBBF24); }
+    .bar-warn { background: linear-gradient(90deg, #DC2626, #F87171); }
+
+    textarea {
+      width: 100%;
+      height: 165px;
+      border-radius: 13px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-inner);
+      color: var(--text);
+      padding: 10px;
+      font-size: 12px;
+      direction: ltr;
+      text-align: left;
+    }
+    .copy-btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border-radius: 13px;
+      border: 1px solid var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .dbg {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+      direction: ltr;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="top-row">
+      <div>
+        <div class="brand-line">
+          <h1>VloerJAV</h1>
+          <span class="pro-badge">STUDIO PRO</span>
+          <span class="exec-badge" id="t-exec-badge"></span>
+        </div>
+        <p class="sub" id="t-sub"></p>
+      </div>
+      <div class="logo">JAV</div>
+    </div>
+
+    <div class="theme-strip">
+      <span class="theme-lbl" id="t-theme-lbl"></span>
+      <div class="swatches">
+        <button type="button" class="swatch sw-teal active" id="thTeal" title="Teal & Gold"></button>
+        <button type="button" class="swatch sw-cyan" id="thCyan" title="Midnight Cyan"></button>
+        <button type="button" class="swatch sw-light" id="thLight" title="Executive Light"></button>
+        <button type="button" class="swatch sw-amber" id="thAmber" title="Carbon Amber"></button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="lang-wrap">
+        <button type="button" class="lang-btn" id="langBtn">
+          <span id="t-lang-lbl"></span>
+          <strong id="langVal" style="color:var(--gold-text);"></strong>
+          <span id="langArrow"></span>
+        </button>
+        <div class="lang-menu" id="langMenu">
+          <button type="button" class="lang-opt" id="optFa"></button>
+          <button type="button" class="lang-opt" id="optNl"></button>
+          <button type="button" class="lang-opt" id="optEn"></button>
+        </div>
+      </div>
+      <button type="button" class="pres-btn" id="presBtn"></button>
+    </div>
+  </div>
+
+  <div class="card input-section" id="secProjCard">
+    <div class="sec-title"><span class="dot"></span><span id="t-sec-proj"></span></div>
+    <div class="row2">
+      <div class="col">
+        <label id="t-lbl-proj"></label>
+        <input type="text" id="projName" value="" autocomplete="off" />
+      </div>
+      <div class="col">
+        <label id="t-lbl-coil"></label>
+        <input type="number" id="coilLen" value="" autocomplete="off" />
+      </div>
+    </div>
+    <div class="row2" style="margin-bottom:0;">
+      <button type="button" class="seg-btn active" id="mFrezen"></button>
+      <button type="button" class="seg-btn" id="mNetten"></button>
+      <button type="button" class="seg-btn" id="mWarmtepomp"></button>
+    </div>
+  </div>
+
+  <div class="card input-section" id="secAreaCard">
+    <div class="sec-title"><span class="dot"></span><span id="t-sec-area"></span></div>
+    <div class="row2" style="margin-bottom:0;">
+      <div class="col">
+        <label id="t-lbl-total-area"></label>
+        <div class="stepper">
+          <button type="button" class="s-btn" id="areaMinus">-</button>
+          <input type="number" id="totalArea" value="" autocomplete="off" />
+          <button type="button" class="s-btn" id="areaPlus">+</button>
+        </div>
+      </div>
+      <div class="col">
+        <label id="t-lbl-margin"></label>
+        <div class="stepper">
+          <button type="button" class="s-btn" id="marginMinus">-</button>
+          <input type="number" id="marginCm" value="" autocomplete="off" />
+          <button type="button" class="s-btn" id="marginPlus">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card input-section" id="secEngCard">
+    <div class="sec-title"><span class="dot"></span><span id="t-sec-eng"></span></div>
+
+    <div class="row2">
+      <div class="col">
+        <label id="t-lbl-groups"></label>
+        <div class="stepper">
+          <button type="button" class="s-btn" id="grpMinus">-</button>
+          <input type="number" id="groups" value="" autocomplete="off" />
+          <button type="button" class="s-btn" id="grpPlus">+</button>
+        </div>
+      </div>
+      <div class="col">
+        <label id="t-lbl-hoh"></label>
+        <div class="stepper">
+          <button type="button" class="s-btn" id="hohMinus">-</button>
+          <select id="hoh">
+            <option value="10" selected>10 cm</option>
+            <option value="11">11 cm</option>
+          </select>
+          <button type="button" class="s-btn" id="hohPlus">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="col">
+        <label id="t-lbl-pipe"></label>
+        <div class="row2" style="margin-bottom:0;">
+          <button type="button" class="seg-btn active" id="p16">16 mm</button>
+          <button type="button" class="seg-btn" id="p14">14 mm</button>
+        </div>
+      </div>
+      <div class="col">
+        <label id="t-lbl-maxloop"></label>
+        <div class="stepper">
+          <button type="button" class="s-btn" id="maxMinus">-</button>
+          <input type="number" id="maxLoop" value="" autocomplete="off" />
+          <button type="button" class="s-btn" id="maxPlus">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row2" style="margin-bottom:0;">
+      <div class="col">
+        <label id="t-lbl-feed"></label>
+        <div class="stepper">
+          <button type="button" class="s-btn" id="feedMinus">-</button>
+          <input type="number" id="feed" value="" autocomplete="off" />
+          <button type="button" class="s-btn" id="feedPlus">+</button>
+        </div>
+      </div>
+      <div class="col">
+        <label id="t-lbl-waste"></label>
+        <div class="stepper">
+          <button type="button" class="s-btn" id="wasteMinus">-</button>
+          <input type="number" id="wastePct" value="" autocomplete="off" />
+          <button type="button" class="s-btn" id="wastePlus">+</button>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="run-btn" id="runBtn"></button>
+    <button type="button" class="clear-btn" id="clearBtn"></button>
+  </div>
+
+  <div class="status ok" id="statusBox"></div>
+
+  <div class="card">
+    <div class="sec-title"><span class="dot"></span><span id="t-sec-res"></span></div>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-bar kb1"></div>
+        <div class="kpi-lbl" id="t-k-bruto"></div>
+        <div class="kpi-v kv1" id="kBruto">0 m²</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-bar kb2"></div>
+        <div class="kpi-lbl" id="t-k-net"></div>
+        <div class="kpi-v kv2" id="kNet">0 m²</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-bar kb3"></div>
+        <div class="kpi-lbl" id="t-k-total"></div>
+        <div class="kpi-v kv3" id="kTotal">0 m</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-bar kb4"></div>
+        <div class="kpi-lbl" id="t-k-avg"></div>
+        <div class="kpi-v kv4" id="kAvg">0 m</div>
+      </div>
+    </div>
+    <div class="mat-box" id="matBox"></div>
+    <div class="cmp-box" id="cmpBox"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title"><span class="dot"></span><span id="t-sec-loops"></span></div>
+    <div id="loopsBox"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title"><span class="dot"></span><span id="t-sec-rep"></span></div>
+    <textarea id="repBox" readonly></textarea>
+    <button type="button" class="copy-btn" id="copyBtn"></button>
+    <div class="dbg" id="dbgBox">Clicks: 0</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var clicks = 0;
+  var lang = "fa";
+  var method = "frezen";
+  var pipe = 16;
+  var presMode = false;
+
+  var dict = {
+    fa: {
+      dir: "rtl",
+      execBadge: "ارائه اجرایی",
+      themeLbl: "تم رنگی ظاهر:",
+      langVal: "فارسی (FA)",
+      langLbl: "زبان:",
+      optFa: "فارسی (FA)",
+      optNl: "هلندی (NL)",
+      optEn: "انگلیسی (EN)",
+      presOn: "حالت ارائه",
+      presOff: "تنظیمات کامل",
+      sub: "برآورد مهندسی گرمایش از کف، بالانس گروه‌ها و گزارش آماده ارائه",
+      secProj: "مشخصات پروژه و روش اجرا",
+      lblProj: "نام پروژه / مشتری",
+      lblCoil: "طول کلاف (m)",
+      mFrezen: "شیارزنی / Infrezen",
+      mNetten: "توری / Krimpnetten",
+      mWarmtepomp: "پمپ حرارتی / Warmtepomp",
+      secArea: "مساحت کل و حاشیه دیوار",
+      lblTotalArea: "مساحت کل (m²)",
+      lblMargin: "حاشیه دیوار / Rand (cm)",
+      secEng: "تنظیمات فنی، گروه‌ها و ضریب پرت",
+      lblGroups: "تعداد گروه‌ها (Groepen)",
+      lblHoh: "فاصله لوله HoH (cm)",
+      lblPipe: "قطر لوله (mm)",
+      lblMaxLoop: "سقف مجاز هر گروه (m)",
+      lblFeed: "رفت و برگشت کلکتور (m)",
+      lblWaste: "ضریب پرت / رزرو (%)",
+      runBtn: "محاسبه و بروزرسانی گزارش",
+      clearBtn: "پاک کردن و صفر کردن همه خانه‌ها",
+      secRes: "داشبورد فنی و برآورد متریال",
+      kBruto: "مساحت کل",
+      kNet: "مساحت خالص",
+      kTotal: "کل لوله با رزرو",
+      kAvg: "میانگین هر گروه",
+      secLoops: "وضعیت بارگذاری هر گروه نسبت به سقف مجاز",
+      secRep: "گزارش آماده ارسال / ارائه به تیم و مدیریت",
+      copyBtn: "کپی گزارش کامل",
+      statusReady: "همه خانه‌ها آماده ورود عدد هستند (0)",
+      statusOk: "ایده‌آل: طول هر گروه ({avg}m) در محدوده استاندارد (سقف {limit}m / ناچاری {emer}m) است",
+      statusMid: "نزدیک به سقف مجاز: طول هر گروه ({avg}m) در بازه هشدار سقف استاندارد ({limit}m) است",
+      statusWarn: "هشدار فنی: طول هر گروه ({avg}m) از سقف استاندارد ({limit}m) فراتر است؛ گروه اضافه کنید",
+      matFmt: "کلاف با رزرو: {coils}x {coilLen}m (خالص: {basePipe}m | کل: {totalPipe}m)  |  سقف: {limit}m (ناچاری {emer}m)  |  کلکتور: {manInfo}  |  روش: {sys}",
+      manSingle: "1 کلکتور ({groups} گروه)",
+      manMulti: "{mans} کلکتور (تا 12 گروه هر کدام)",
+      cmpFmt: "HoH 10cm: ~{p10}m  |  HoH 11cm: ~{p11}m  |  Diff: {diff}m"
+    },
+    nl: {
+      dir: "ltr",
+      execBadge: "PROJECT OVERZICHT",
+      themeLbl: "Kleurthema:",
+      langVal: "Nederlands (NL)",
+      langLbl: "Taal:",
+      optFa: "Perzisch (FA)",
+      optNl: "Nederlands (NL)",
+      optEn: "Engels (EN)",
+      presOn: "Presentatie",
+      presOff: "Alle instellingen",
+      sub: "Professionele vloerverwarming calculatie, groepsbalans & rapportage",
+      secProj: "Project & Uitvoering",
+      lblProj: "Projectnaam / Opdracht",
+      lblCoil: "Rollengte (m)",
+      mFrezen: "Infrezen",
+      mNetten: "Krimpnetten",
+      mWarmtepomp: "Warmtepomp",
+      secArea: "Oppervlakte & Randafstand",
+      lblTotalArea: "Totale m²",
+      lblMargin: "Randafstand / Rand (cm)",
+      secEng: "Technische parameters & toeslag",
+      lblGroups: "Aantal groepen",
+      lblHoh: "Hart-op-hart HoH (cm)",
+      lblPipe: "Buisdiameter (mm)",
+      lblMaxLoop: "Max groepslengte (m)",
+      lblFeed: "Aanvoer & retour (m)",
+      lblWaste: "Snijverlies / reserve (%)",
+      runBtn: "Berekenen & Rapport bijwerken",
+      clearBtn: "Alles leegmaken / resetten",
+      secRes: "Overzicht & Materiaalstaat",
+      kBruto: "Totaal m²",
+      kNet: "Netto m²",
+      kTotal: "Totaal incl. toeslag",
+      kAvg: "Gem. per groep",
+      secLoops: "Groepsbelasting t.o.v. maximale lengte",
+      secRep: "Projectrapport voor team & directie",
+      copyBtn: "Kopieer rapport",
+      statusReady: "Alle velden staan klaar voor invoer (0)",
+      statusOk: "OK: Groepslengte ({avg}m) is binnen norm (max {limit}m / nood {emer}m)",
+      statusMid: "Let op: Groepslengte ({avg}m) zit hoog t.o.v. norm ({limit}m)",
+      statusWarn: "Waarschuwing: Groepslengte ({avg}m) boven norm ({limit}m); verhoog aantal groepen",
+      matFmt: "Rollen incl. toeslag: {coils}x {coilLen}m (Basis: {basePipe}m | Totaal: {totalPipe}m)  |  Max: {limit}m (nood {emer}m)  |  Verdeler: {manInfo}  |  Systeem: {sys}",
+      manSingle: "1 verdeler ({groups} groepen)",
+      manMulti: "{mans} verdelers (max 12 groepen per verdeler)",
+      cmpFmt: "HoH 10cm: ~{p10}m  |  HoH 11cm: ~{p11}m  |  Verschil: {diff}m"
+    },
+    en: {
+      dir: "ltr",
+      execBadge: "EXECUTIVE VIEW",
+      themeLbl: "Color Theme:",
+      langVal: "English (EN)",
+      langLbl: "Language:",
+      optFa: "Persian (FA)",
+      optNl: "Dutch (NL)",
+      optEn: "English (EN)",
+      presOn: "Presentation",
+      presOff: "Full Controls",
+      sub: "Commercial underfloor heating takeoff, loop balancing & executive report",
+      secProj: "Project & Method",
+      lblProj: "Project / Client Name",
+      lblCoil: "Coil Length (m)",
+      mFrezen: "Infrezen",
+      mNetten: "Krimpnetten",
+      mWarmtepomp: "Warmtepomp",
+      secArea: "Floor Area & Wall Margin",
+      lblTotalArea: "Total Area (m²)",
+      lblMargin: "Wall Margin / Rand (cm)",
+      secEng: "Engineering & Reserve Settings",
+      lblGroups: "Number of Loops",
+      lblHoh: "Pipe Spacing HoH (cm)",
+      lblPipe: "Pipe Diameter (mm)",
+      lblMaxLoop: "Max Loop Length (m)",
+      lblFeed: "Feed & Return (m)",
+      lblWaste: "Reserve / Waste (%)",
+      runBtn: "Calculate & Update Report",
+      clearBtn: "Clear All Fields",
+      secRes: "Technical Summary & Material Takeoff",
+      kBruto: "Gross Area",
+      kNet: "Net Area",
+      kTotal: "Total w/ Reserve",
+      kAvg: "Avg per Loop",
+      secLoops: "Loop Load vs. Recommended Max Length",
+      secRep: "Shareable Project Report",
+      copyBtn: "Copy Full Report",
+      statusReady: "All fields ready for input (0)",
+      statusOk: "OK: Loop length ({avg}m) is within standard limit (max {limit}m / fallback {emer}m)",
+      statusMid: "Watch: Loop length ({avg}m) is near standard limit ({limit}m)",
+      statusWarn: "Alert: Loop length ({avg}m) exceeds standard limit ({limit}m); add loops",
+      matFmt: "Coils w/ reserve: {coils}x {coilLen}m (Base: {basePipe}m | Total: {totalPipe}m)  |  Limit: {limit}m (fallback {emer}m)  |  Manifold: {manInfo}  |  Method: {sys}",
+      manSingle: "1 manifold ({groups} loops)",
+      manMulti: "{mans} manifolds (up to 12 loops each)",
+      cmpFmt: "HoH 10cm: ~{p10}m  |  HoH 11cm: ~{p11}m  |  Diff: {diff}m"
+    }
+  };
+
+  function t() {
+    return dict[lang] || dict.fa;
+  }
+
+  function markClick(tag) {
+    clicks += 1;
+    var el = document.getElementById("dbgBox");
+    if (el) el.textContent = "Clicks: " + clicks + " | " + tag;
+  }
+
+  function setTheme(name, activeId) {
+    document.body.className = name ? ("theme-" + name) : "";
+    var swIds = ["thTeal", "thCyan", "thLight", "thAmber"];
+    for (var i = 0; i < swIds.length; i++) {
+      var btn = document.getElementById(swIds[i]);
+      if (btn) {
+        btn.className = btn.className.replace(" active", "") + (swIds[i] === activeId ? " active" : "");
+      }
+    }
+  }
+
+  function getDefaultLimit() {
+    if (method === "warmtepomp") return 70;
+    return (pipe === 14) ? 80 : 95;
+  }
+
+  function resetAllInputs() {
+    var ids = ["projName", "coilLen", "totalArea", "marginCm", "groups", "maxLoop", "feed", "wastePct"];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (el) el.value = "";
+    }
+    calculate();
+  }
+
+  function applyMethodPreset(newMethod) {
+    method = newMethod;
+    document.getElementById("mFrezen").className = (method === "frezen") ? "seg-btn active" : "seg-btn";
+    document.getElementById("mNetten").className = (method === "netten") ? "seg-btn active" : "seg-btn";
+    document.getElementById("mWarmtepomp").className = (method === "warmtepomp") ? "seg-btn active" : "seg-btn";
+    if (method === "warmtepomp") {
+      document.getElementById("hoh").value = "10";
+    }
+    calculate();
+  }
+
+  function applyLang() {
+    var tr = t();
+    document.documentElement.dir = tr.dir;
+    document.getElementById("t-exec-badge").textContent = tr.execBadge;
+    document.getElementById("t-theme-lbl").textContent = tr.themeLbl;
+    document.getElementById("langVal").textContent = tr.langVal;
+    document.getElementById("t-lang-lbl").textContent = tr.langLbl;
+    document.getElementById("langArrow").style.cssFloat = (tr.dir === "rtl") ? "left" : "right";
+    document.getElementById("langArrow").textContent = "▼";
+
+    document.getElementById("optFa").textContent = tr.optFa;
+    document.getElementById("optNl").textContent = tr.optNl;
+    document.getElementById("optEn").textContent = tr.optEn;
+
+    document.getElementById("presBtn").textContent = presMode ? tr.presOff : tr.presOn;
+
+    document.getElementById("t-sub").textContent = tr.sub;
+    document.getElementById("t-sec-proj").textContent = tr.secProj;
+    document.getElementById("t-lbl-proj").textContent = tr.lblProj;
+    document.getElementById("t-lbl-coil").textContent = tr.lblCoil;
+    document.getElementById("mFrezen").textContent = tr.mFrezen;
+    document.getElementById("mNetten").textContent = tr.mNetten;
+    document.getElementById("mWarmtepomp").textContent = tr.mWarmtepomp;
+
+    document.getElementById("t-sec-area").textContent = tr.secArea;
+    document.getElementById("t-lbl-total-area").textContent = tr.lblTotalArea;
+    document.getElementById("t-lbl-margin").textContent = tr.lblMargin;
+
+    document.getElementById("t-sec-eng").textContent = tr.secEng;
+    document.getElementById("t-lbl-groups").textContent = tr.lblGroups;
+    document.getElementById("t-lbl-hoh").textContent = tr.lblHoh;
+    document.getElementById("t-lbl-pipe").textContent = tr.lblPipe;
+    document.getElementById("t-lbl-maxloop").textContent = tr.lblMaxLoop;
+    document.getElementById("t-lbl-feed").textContent = tr.lblFeed;
+    document.getElementById("t-lbl-waste").textContent = tr.lblWaste;
+    document.getElementById("runBtn").textContent = tr.runBtn;
+    document.getElementById("clearBtn").textContent = tr.clearBtn;
+
+    document.getElementById("t-sec-res").textContent = tr.secRes;
+    document.getElementById("t-k-bruto").textContent = tr.kBruto;
+    document.getElementById("t-k-net").textContent = tr.kNet;
+    document.getElementById("t-k-total").textContent = tr.kTotal;
+    document.getElementById("t-k-avg").textContent = tr.kAvg;
+
+    document.getElementById("t-sec-loops").textContent = tr.secLoops;
+    document.getElementById("t-sec-rep").textContent = tr.secRep;
+    document.getElementById("copyBtn").textContent = tr.copyBtn;
+  }
+
+  function applyPresMode() {
+    var secs = document.querySelectorAll(".input-section");
+    for (var i = 0; i < secs.length; i++) {
+      secs[i].style.display = presMode ? "none" : "block";
+    }
+    var pBtn = document.getElementById("presBtn");
+    pBtn.className = presMode ? "pres-btn active" : "pres-btn";
+    applyLang();
+  }
+
+  function stepField(id, delta, minV, maxV, tag) {
+    markClick(tag);
+    var el = document.getElementById(id);
+    var cur = parseFloat(el.value);
+    if (isNaN(cur)) cur = 0;
+    var next = Math.round((cur + delta) * 10) / 10;
+    if (next < minV) next = minV;
+    if (next > maxV) next = maxV;
+    el.value = String(next);
+    calculate();
+  }
+
+  function getSysName(tr) {
+    if (method === "warmtepomp") return tr.mWarmtepomp;
+    if (method === "netten") return tr.mNetten;
+    return tr.mFrezen;
+  }
+
+  function calculate() {
+    var tr = t();
+    var totalArea = Math.max(0, parseFloat(document.getElementById("totalArea").value) || 0);
+    var marginCm = Math.max(0, parseFloat(document.getElementById("marginCm").value) || 0);
+    var groups = Math.max(0, Math.round(parseFloat(document.getElementById("groups").value) || 0));
+
+    var hoh = parseFloat(document.getElementById("hoh").value);
+    if (hoh !== 10 && hoh !== 11) {
+      hoh = 10;
+      document.getElementById("hoh").value = "10";
+    }
+
+    var feed = Math.max(0, parseFloat(document.getElementById("feed").value) || 0);
+    var wastePct = Math.max(0, Math.min(50, parseFloat(document.getElementById("wastePct").value) || 0));
+    var coilLen = Math.max(0, parseFloat(document.getElementById("coilLen").value) || 0);
+    var rawMax = parseFloat(document.getElementById("maxLoop").value);
+    var limit = (!isNaN(rawMax) && rawMax > 0) ? Math.max(40, Math.min(130, rawMax)) : getDefaultLimit();
+    var emerLimit = (method === "warmtepomp") ? Math.max(limit + 5, 75) : Math.max(limit + 5, 100);
+    var proj = document.getElementById("projName").value || "-";
+
+    var side = Math.sqrt(totalArea);
+    var netSide = Math.max(0, side - 2 * (marginCm / 100));
+    var netArea = netSide * netSide;
+
+    var basePipe = (netArea / (hoh / 100)) + (groups * feed);
+    var totalPipe = basePipe * (1 + (wastePct / 100));
+    var avgPipe = (groups > 0) ? (totalPipe / groups) : 0;
+    var avgArea = (groups > 0) ? (netArea / groups) : 0;
+    var coils = (coilLen > 0 && totalPipe > 0) ? Math.ceil(totalPipe / coilLen) : 0;
+    var pct = (limit > 0) ? Math.min(100, Math.round((avgPipe / limit) * 100)) : 0;
+
+    var p10 = Math.round(((netArea / 0.10) + (groups * feed)) * (1 + (wastePct / 100)));
+    var p11 = Math.round(((netArea / 0.11) + (groups * feed)) * (1 + (wastePct / 100)));
+    var diff = Math.abs(p10 - p11);
+
+    var mans = (groups > 0) ? Math.max(1, Math.ceil(groups / 12)) : 0;
+    var manInfo = (mans === 0)
+      ? "0"
+      : ((mans === 1)
+        ? tr.manSingle.replace("{groups}", String(groups))
+        : tr.manMulti.replace("{mans}", String(mans)));
+
+    document.getElementById("kBruto").textContent = totalArea.toFixed(1) + " m²";
+    document.getElementById("kNet").textContent = netArea.toFixed(2) + " m²";
+    document.getElementById("kTotal").textContent = Math.round(totalPipe) + " m";
+    document.getElementById("kAvg").textContent = avgPipe.toFixed(1) + " m";
+
+    var sysName = getSysName(tr);
+    document.getElementById("matBox").textContent = tr.matFmt
+      .replace("{coils}", String(coils))
+      .replace("{coilLen}", String(coilLen))
+      .replace("{basePipe}", String(Math.round(basePipe)))
+      .replace("{totalPipe}", String(Math.round(totalPipe)))
+      .replace("{limit}", String(limit))
+      .replace("{emer}", String(emerLimit))
+      .replace("{manInfo}", manInfo)
+      .replace("{sys}", sysName);
+
+    document.getElementById("cmpBox").textContent = tr.cmpFmt
+      .replace("{p10}", String(p10))
+      .replace("{p11}", String(p11))
+      .replace("{diff}", String(diff));
+
+    var st = document.getElementById("statusBox");
+    var barClass = "bar-ok";
+    var softFloor = (method === "warmtepomp") ? Math.min(65, limit - 5) : (limit * 0.85);
+    if (totalArea <= 0 && groups <= 0 && totalPipe <= 0) {
+      st.className = "status ok";
+      st.textContent = tr.statusReady;
+      barClass = "bar-ok";
+    } else if (avgPipe > limit) {
+      st.className = "status warn";
+      st.textContent = tr.statusWarn.replace("{avg}", avgPipe.toFixed(1)).replace("{limit}", String(limit));
+      barClass = "bar-warn";
+    } else if (avgPipe >= softFloor) {
+      st.className = "status mid";
+      st.textContent = tr.statusMid.replace("{avg}", avgPipe.toFixed(1)).replace("{limit}", String(limit));
+      barClass = "bar-mid";
+    } else {
+      st.className = "status ok";
+      st.textContent = tr.statusOk.replace("{avg}", avgPipe.toFixed(1)).replace("{limit}", String(limit)).replace("{emer}", String(emerLimit));
+      barClass = "bar-ok";
+    }
+
+    var lBox = document.getElementById("loopsBox");
+    lBox.innerHTML = "";
+    for (var g = 1; g <= groups; g++) {
+      var card = document.createElement("div");
+      card.className = "loop-card";
+
+      var top = document.createElement("div");
+      top.className = "loop-top";
+
+      var left = document.createElement("span");
+      left.textContent = "Group " + g + " (Ø" + pipe + "mm | HoH " + hoh + "cm)";
+
+      var right = document.createElement("span");
+      right.textContent = avgPipe.toFixed(1) + "m | " + avgArea.toFixed(2) + "m² | " + pct + "%";
+
+      top.appendChild(left);
+      top.appendChild(right);
+
+      var barBg = document.createElement("div");
+      barBg.className = "bar-bg";
+
+      var barFill = document.createElement("div");
+      barFill.className = "bar-fill " + barClass;
+      barFill.style.width = pct + "%";
+
+      barBg.appendChild(barFill);
+      card.appendChild(top);
+      card.appendChild(barBg);
+      lBox.appendChild(card);
+    }
+
+    var nl = String.fromCharCode(10);
+    document.getElementById("repBox").value = [
+      "VLOERJAV STUDIO PRO - EXECUTIVE SUMMARY",
+      "Project: " + proj,
+      "Method: " + sysName + " | HoH: " + hoh + "cm | Pipe: Ø" + pipe + "mm",
+      "Area: " + totalArea.toFixed(1) + " m2 (Net: " + netArea.toFixed(2) + " m2 | Rand: " + marginCm + " cm)",
+      "Groups: " + groups + "x (~" + avgPipe.toFixed(1) + " m, " + pct + "% of " + limit + "m / fallback " + emerLimit + "m) | Reserve: " + wastePct + "%",
+      "Total Pipe: " + Math.round(totalPipe) + " m (" + coils + "x " + coilLen + " m) | " + manInfo,
+      "Spacing Check: 10cm = " + p10 + "m vs 11cm = " + p11 + "m (Diff: " + diff + "m)"
+    ].join(nl);
+  }
+
+  document.getElementById("thTeal").onclick = function () { markClick("thTeal"); setTheme("", "thTeal"); };
+  document.getElementById("thCyan").onclick = function () { markClick("thCyan"); setTheme("cyan", "thCyan"); };
+  document.getElementById("thLight").onclick = function () { markClick("thLight"); setTheme("light", "thLight"); };
+  document.getElementById("thAmber").onclick = function () { markClick("thAmber"); setTheme("amber", "thAmber"); };
+
+  document.getElementById("langBtn").onclick = function () {
+    markClick("langBtn");
+    var menu = document.getElementById("langMenu");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+  };
+
+  document.getElementById("optFa").onclick = function () {
+    markClick("optFa");
+    lang = "fa";
+    document.getElementById("langMenu").style.display = "none";
+    applyLang();
+    calculate();
+  };
+
+  document.getElementById("optNl").onclick = function () {
+    markClick("optNl");
+    lang = "nl";
+    document.getElementById("langMenu").style.display = "none";
+    applyLang();
+    calculate();
+  };
+
+  document.getElementById("optEn").onclick = function () {
+    markClick("optEn");
+    lang = "en";
+    document.getElementById("langMenu").style.display = "none";
+    applyLang();
+    calculate();
+  };
+
+  document.getElementById("presBtn").onclick = function () {
+    markClick("presBtn");
+    presMode = !presMode;
+    applyPresMode();
+  };
+
+  document.getElementById("mFrezen").onclick = function () {
+    markClick("mFrezen");
+    applyMethodPreset("frezen");
+  };
+
+  document.getElementById("mNetten").onclick = function () {
+    markClick("mNetten");
+    applyMethodPreset("netten");
+  };
+
+  document.getElementById("mWarmtepomp").onclick = function () {
+    markClick("mWarmtepomp");
+    applyMethodPreset("warmtepomp");
+  };
+
+  document.getElementById("areaMinus").onclick = function () { stepField("totalArea", -1, 0, 2000, "area-"); };
+  document.getElementById("areaPlus").onclick = function () { stepField("totalArea", 1, 0, 2000, "area+"); };
+  document.getElementById("marginMinus").onclick = function () { stepField("marginCm", -5, 0, 100, "rand-"); };
+  document.getElementById("marginPlus").onclick = function () { stepField("marginCm", 5, 0, 100, "rand+"); };
+  document.getElementById("grpMinus").onclick = function () { stepField("groups", -1, 0, 48, "grp-"); };
+  document.getElementById("grpPlus").onclick = function () { stepField("groups", 1, 0, 48, "grp+"); };
+
+  document.getElementById("hohMinus").onclick = function () {
+    markClick("hoh-");
+    document.getElementById("hoh").value = "10";
+    calculate();
+  };
+  document.getElementById("hohPlus").onclick = function () {
+    markClick("hoh+");
+    document.getElementById("hoh").value = "11";
+    calculate();
+  };
+  document.getElementById("hoh").onchange = function () { calculate(); };
+
+  document.getElementById("p16").onclick = function () {
+    markClick("p16");
+    pipe = 16;
+    document.getElementById("p16").className = "seg-btn active";
+    document.getElementById("p14").className = "seg-btn";
+    calculate();
+  };
+  document.getElementById("p14").onclick = function () {
+    markClick("p14");
+    pipe = 14;
+    document.getElementById("p14").className = "seg-btn active";
+    document.getElementById("p16").className = "seg-btn";
+    calculate();
+  };
+
+  document.getElementById("maxMinus").onclick = function () { stepField("maxLoop", -5, 40, 130, "max-"); };
+  document.getElementById("maxPlus").onclick = function () { stepField("maxLoop", 5, 40, 130, "max+"); };
+  document.getElementById("feedMinus").onclick = function () { stepField("feed", -1, 0, 120, "feed-"); };
+  document.getElementById("feedPlus").onclick = function () { stepField("feed", 1, 0, 120, "feed+"); };
+  document.getElementById("wasteMinus").onclick = function () { stepField("wastePct", -1, 0, 50, "waste-"); };
+  document.getElementById("wastePlus").onclick = function () { stepField("wastePct", 1, 0, 50, "waste+"); };
+
+  document.getElementById("runBtn").onclick = function () {
+    markClick("runBtn");
+    calculate();
+  };
+
+  document.getElementById("clearBtn").onclick = function () {
+    markClick("clearBtn");
+    resetAllInputs();
+  };
+
+  document.getElementById("copyBtn").onclick = function () {
+    markClick("copyBtn");
+    var ta = document.getElementById("repBox");
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.getElementById("copyBtn").textContent = "OK ✓";
+    setTimeout(function () { applyLang(); }, 1500);
+  };
+
+  document.getElementById("projName").onchange = calculate;
+  document.getElementById("coilLen").onchange = calculate;
+  document.getElementById("totalArea").onchange = calculate;
+  document.getElementById("marginCm").onchange = calculate;
+  document.getElementById("groups").onchange = calculate;
+  document.getElementById("maxLoop").onchange = calculate;
+  document.getElementById("feed").onchange = calculate;
+  document.getElementById("wastePct").onchange = calculate;
+
+  applyLang();
+  resetAllInputs();
+})();
+</script>
+</body>
+</html>
